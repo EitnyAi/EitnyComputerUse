@@ -1,11 +1,15 @@
-# @atomicbotai/computer-use
+<img src="assets/logo.svg" alt="Eitny Computer Use logo" width="112">
+
+# Eitny Computer Use
+
+> A fork of [atomic-computeruse](https://github.com/AtomicBot-ai/atomic-computeruse), renamed and adapted for Eitny. The authors' copyright and licence stay as they are;
+> the atomic-computeruse team does not support this version.
 
 **Framework-agnostic desktop automation for AI agents.**
 
 Give your AI agent eyes and hands — screenshot the screen, click, type, scroll, drag, read text via OCR, and more. Works with any tool-calling LLM framework, MCP server, or custom pipeline.
 
-[![npm](https://img.shields.io/npm/v/@atomicbotai/computer-use)](https://www.npmjs.com/package/@atomicbotai/computer-use)
-[![license](https://img.shields.io/npm/l/@atomicbotai/computer-use)](./LICENSE)
+![license](https://img.shields.io/badge/license-MIT-blue)
 ![node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 
 ---
@@ -31,12 +35,14 @@ Give your AI agent eyes and hands — screenshot the screen, click, type, scroll
 
 ## Quick Start
 
+Not published on npm yet: install it from this repository.
+
 ```bash
-npm install @atomicbotai/computer-use
+npm install github:EitnyAi/EitnyComputerUse
 ```
 
 ```typescript
-import { createComputerTool } from "@atomicbotai/computer-use";
+import { createComputerTool } from "@eitnyai/computer-use";
 
 const tool = createComputerTool({
   overlay: { enabled: true, color: "00BFFF", label: "My Agent" },
@@ -153,7 +159,7 @@ import {
   createMacOsVisionOcrAdapter,
   createWindowsMediaOcrAdapter,
   createNullOcrAdapter,
-} from "@atomicbotai/computer-use/ocr";
+} from "@eitnyai/computer-use/ocr";
 import type {
   OcrResult,
   OcrLine,
@@ -162,7 +168,7 @@ import type {
   OcrAdapter,
   OcrLayout,
   OcrSummary,
-} from "@atomicbotai/computer-use/ocr";
+} from "@eitnyai/computer-use/ocr";
 
 // Recognize text from any image
 const result = await recognizeText({
@@ -198,7 +204,7 @@ const summary = summarizeOcr(result);
 You can create your own OCR adapter (e.g. Tesseract for Linux) by implementing the `OcrAdapter` interface:
 
 ```typescript
-import type { OcrAdapter, RecognizeTextParams, OcrResult } from "@atomicbotai/computer-use/ocr";
+import type { OcrAdapter, RecognizeTextParams, OcrResult } from "@eitnyai/computer-use/ocr";
 
 const myAdapter: OcrAdapter = {
   async recognizeText(params: RecognizeTextParams): Promise<OcrResult | null> {
@@ -231,7 +237,7 @@ type ComputerToolOptions = {
   overlay?: {
     enabled?: boolean;  // Show "agent active" overlay (default: true)
     color?: string;     // Hex color without # (default: "00BFFF")
-    label?: string;     // Overlay label (default: "Atomic bot")
+    label?: string;     // Overlay label (default: "Eitny")
   };
   debugArtifacts?: boolean;    // Save debug output per action
   debugArtifactsDir?: string;  // Custom debug output directory
@@ -246,7 +252,7 @@ The library exposes its internal subsystems as separate entry points for advance
 ### Individual Actions
 
 ```typescript
-import { executeScreenshot, executeClick, executeType } from "@atomicbotai/computer-use/actions";
+import { executeScreenshot, executeClick, executeType } from "@eitnyai/computer-use/actions";
 
 // Build a custom tool with only the actions you need
 const result = await executeScreenshot({
@@ -264,8 +270,8 @@ import {
   buildOcrLayout,
   summarizeOcr,
   createOcrAdapter,
-} from "@atomicbotai/computer-use/ocr";
-import type { OcrResult, OcrAdapter } from "@atomicbotai/computer-use/ocr";
+} from "@eitnyai/computer-use/ocr";
+import type { OcrResult, OcrAdapter } from "@eitnyai/computer-use/ocr";
 
 const ocrResult = await recognizeText({
   imagePath: "./screenshot.png",
@@ -284,7 +290,7 @@ import {
   configureOverlay,
   showOverlay,
   forceHideOverlay,
-} from "@atomicbotai/computer-use/overlay";
+} from "@eitnyai/computer-use/overlay";
 
 configureOverlay({ enabled: true, color: "FF5500", label: "My Bot" });
 await showOverlay();
@@ -300,7 +306,7 @@ import {
   tryAcquire,
   releaseLock,
   isLockHeldLocally,
-} from "@atomicbotai/computer-use/session-lock";
+} from "@eitnyai/computer-use/session-lock";
 
 const result = await tryAcquire("my-session-id");
 if (result.kind === "blocked") {
@@ -314,7 +320,7 @@ if (result.kind === "blocked") {
 ### Coordinate Mapping
 
 ```typescript
-import { mapToScreen, storeCoordMap } from "@atomicbotai/computer-use/coord-mapping";
+import { mapToScreen, storeCoordMap } from "@eitnyai/computer-use/coord-mapping";
 
 // Store the coord map string from a screenshot result
 storeCoordMap("0,0,1920,1080,1024,768");

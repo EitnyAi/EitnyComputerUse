@@ -171,7 +171,7 @@ export function createComputerTool(options?: ComputerToolOptions): ComputerTool 
   configureOverlay({
     enabled: overlayEnabled,
     color: options?.overlay?.color ?? "00BFFF",
-    label: options?.overlay?.label ?? "Atomic bot",
+    label: options?.overlay?.label ?? "Eitny",
   });
 
   const sessionKey = randomUUID();

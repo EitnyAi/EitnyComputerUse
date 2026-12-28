@@ -6,7 +6,7 @@
 param(
     [string]$Color = 'AEFF00',
     [int]$BorderWidth = 3,
-    [string]$Label = 'Atomic bot'
+    [string]$Label = 'Eitny'
 )
 
 $ErrorActionPreference = 'Stop'

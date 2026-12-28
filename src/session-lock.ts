@@ -24,7 +24,7 @@ export function configureLockDir(dir: string): void {
 }
 
 function getLockDir(): string {
-  return configuredLockDir ?? join(homedir(), ".atomic-computeruse");
+  return configuredLockDir ?? join(homedir(), ".eitny-computeruse");
 }
 
 function getLockPath(): string {

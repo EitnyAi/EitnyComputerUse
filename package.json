@@ -1,5 +1,5 @@
 {
-  "name": "@atomicbotai/computer-use",
+  "name": "@eitnyai/computer-use",
   "version": "0.1.12",
   "description": "Framework-agnostic desktop computer-use tool for AI agents: screenshot, mouse, keyboard, OCR, overlay",
   "type": "module",
@@ -41,6 +41,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "prepare": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
     "release": "./release.sh",

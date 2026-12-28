@@ -28,7 +28,7 @@ var overlayR: CGFloat = 0.682
 var overlayG: CGFloat = 1.0
 var overlayB: CGFloat = 0.0
 
-var overlayLabelText: String = "Atomic bot"
+var overlayLabelText: String = "Eitny"
 
 func parseArgs() {
     let args = CommandLine.arguments
